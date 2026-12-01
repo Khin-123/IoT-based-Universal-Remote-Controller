@@ -1,0 +1,2 @@
+Backend listening on http://localhost:3000
+WebSocket endpoint: ws://<host>:3000/ws

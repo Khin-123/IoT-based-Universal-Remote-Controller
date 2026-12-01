@@ -187,7 +187,15 @@ app.get("/api/remotes", verifyFirebaseToken, async (req, res) => {
 
     res.json({ success: true, remotes });
   } catch (error) {
-    res.status(error.status || 500).json({ success: false, message: "Failed to fetch remotes.", error: error.message });
+    const credentialsInvalid = error.code === 16 || error.code === "UNAUTHENTICATED" || error.code === "app/invalid-credential";
+    console.error("Failed to fetch remotes from Firestore:", { code: error.code, message: error.message });
+    res.status(credentialsInvalid ? 503 : error.status || 500).json({
+      success: false,
+      message: credentialsInvalid
+        ? "Firebase database authentication failed. Replace the backend service-account key, then restart or redeploy the backend."
+        : "Failed to fetch remotes.",
+      error: error.message,
+    });
   }
 });
 

@@ -224,6 +224,27 @@ Read the ESP32 serial output to confirm Wi-Fi and WebSocket connection.
 3. In the frontend, add a remote using the ESP ID printed on the ESP serial monitor.
 4. Select the remote and begin learning/sending IR commands.
 
+## Troubleshooting: Failed to fetch remotes
+
+If login succeeds but loading remotes fails, check the backend logs for the
+Firestore error. `16 UNAUTHENTICATED` together with an OAuth error of
+`invalid_grant (Invalid JWT Signature.)` indicates that Google rejects the
+backend service-account key.
+
+Generate a replacement JSON key for your Firebase project in **Project settings
+> Service accounts > Generate new private key**.
+
+- **Local:** Save the downloaded file as `backend/serviceAccountKey.json`. Remove
+  `FIREBASE_SERVICE_ACCOUNT_JSON` from `backend/.env` and set
+  `FIREBASE_SERVICE_ACCOUNT_PATH=./serviceAccountKey.json`, then restart the
+  backend. The inline JSON setting takes precedence over the file path.
+- **Render:** Replace the backend's `FIREBASE_SERVICE_ACCOUNT_JSON` environment
+  variable with the complete contents of the new JSON file, then redeploy the
+  backend.
+
+Keep the private key out of Git and chat. The frontend's `VITE_FIREBASE_*`
+settings do not need to change when replacing a key for the same project.
+
 ## Firestore Security Rules
 
 Use per-user isolation:

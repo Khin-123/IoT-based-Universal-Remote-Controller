@@ -8,8 +8,8 @@
 #include <ArduinoJson.h>
 #include <WebSocketsClient.h>
 
-const char *WIFI_SSID = "Xiaomi 15T Pro";
-const char *WIFI_PASS = "d0ntc0nnect";
+const char *WIFI_SSID = "HW-Lab";
+const char *WIFI_PASS = "Uit@hwlab123";
 
 #define IR_RECV_PIN 14
 #define IR_SEND_PIN 4
